@@ -67,6 +67,9 @@ class TestRegions(unittest.TestCase):
         self.assertEqual(regions.resolve("해운대구"), "26350")
         self.assertEqual(regions.resolve("부산 해운대구"), "26350")
         self.assertEqual(regions.resolve("서울 강서구"), "11500")
+        self.assertEqual(regions.resolve("거제시"), "48310")
+        self.assertEqual(regions.resolve("창원 성산구"), "48123")
+        self.assertFalse(regions.is_regulated("48310", config.load()))
         self.assertEqual(regions.resolve("26350"), "26350")
         with self.assertRaises(ValueError):
             regions.resolve("강서구")  # 부산·서울 둘 다 있음

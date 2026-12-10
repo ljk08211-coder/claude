@@ -1,6 +1,6 @@
 """시군구 이름 ↔ 법정동 시군구코드(LAWD_CD 5자리).
 
-부산·서울은 전부, 경기는 주요 시만 넣었다. 목록에 없으면 5자리 코드를 직접 쓰면 된다.
+부산·서울은 전부, 경기·경남은 주요 시만 넣었다. 목록에 없으면 5자리 코드를 직접 쓰면 된다.
 (경기 일부 시는 행정구 개편이 잦으니 결과가 비면 코드를 확인할 것)
 """
 
@@ -31,17 +31,27 @@ GYEONGGI = {
     "양주시": "41630", "포천시": "41650",
 }
 
+GYEONGNAM = {
+    "창원시 의창구": "48121", "창원시 성산구": "48123", "창원시 마산합포구": "48125",
+    "창원시 마산회원구": "48127", "창원시 진해구": "48129", "진주시": "48170", "통영시": "48220",
+    "사천시": "48240", "김해시": "48250", "밀양시": "48270", "거제시": "48310", "양산시": "48330",
+}
+
+CHANGWON = {k.split()[1]: v for k, v in GYEONGNAM.items() if k.startswith("창원시 ")}
+
 CITIES = {
     "부산": BUSAN, "부산시": BUSAN, "부산광역시": BUSAN,
     "서울": SEOUL, "서울시": SEOUL, "서울특별시": SEOUL,
     "경기": GYEONGGI, "경기도": GYEONGGI,
+    "경남": GYEONGNAM, "경상남도": GYEONGNAM,
+    "창원": CHANGWON, "창원시": CHANGWON,
 }
 
-CITY_NAME = {"26": "부산광역시", "11": "서울특별시", "41": "경기도"}
+CITY_NAME = {"26": "부산광역시", "11": "서울특별시", "41": "경기도", "48": "경상남도"}
 
 
 def name_of(code):
-    for table in (BUSAN, SEOUL, GYEONGGI):
+    for table in (BUSAN, SEOUL, GYEONGGI, GYEONGNAM):
         for name, c in table.items():
             if c == code:
                 return f"{CITY_NAME.get(code[:2], '')} {name}".strip()
@@ -67,7 +77,7 @@ def resolve(text):
             return hits[0]
         raise ValueError(f"'{text}' 를 찾지 못했다. 5자리 시군구코드를 직접 넣어줘.")
     hits = []
-    for table in (BUSAN, SEOUL, GYEONGGI):
+    for table in (BUSAN, SEOUL, GYEONGGI, GYEONGNAM):
         for n, c in table.items():
             if n == text or n.replace(" ", "") == text.replace(" ", "") or n.endswith(" " + text):
                 hits.append(c)
